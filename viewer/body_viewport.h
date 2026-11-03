@@ -91,7 +91,7 @@ struct BodyViewport {
         cam.azimuth   = 135.0;
 
         printf("[body] MuJoCo ready (%d actuators, %d DOF)\n",
-               mj_model->nu, mj_model->nv);
+               static_cast<int>(mj_model->nu), static_cast<int>(mj_model->nv));
 
         // NMF-specific init: tripod pose + warmup.
         if (mj_model->nu == 48) {
@@ -215,19 +215,19 @@ struct BodyViewport {
     void RotateCamera(double dx, double dy, int width, int height) {
         if (!ready) return;
         mjv_moveCamera(mj_model, mjMOUSE_ROTATE_V,
-                        dx / width, dy / height, &scn, &cam);
+                        dx / width, dy / height, &cam);
     }
 
     void TranslateCamera(double dx, double dy, int width, int height) {
         if (!ready) return;
         mjv_moveCamera(mj_model, mjMOUSE_MOVE_V,
-                        dx / width, dy / height, &scn, &cam);
+                        dx / width, dy / height, &cam);
     }
 
     void ZoomCamera(double dy, int /*height*/) {
         if (!ready) return;
         mjv_moveCamera(mj_model, mjMOUSE_ZOOM,
-                        0, -0.05 * dy, &scn, &cam);
+                        0, -0.05 * dy, &cam);
     }
 
     float SimTime() const { return step_count * dt; }

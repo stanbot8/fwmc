@@ -34,15 +34,15 @@
 #include <vector>
 
 #include "bridge/twin_bridge.h"
-#include "core/cell_types.h"
-#include "core/intrinsic_homeostasis.h"
-#include "core/log.h"
-#include "core/motor_output.h"
-#include "core/neuron_array.h"
-#include "core/parametric_gen.h"
-#include "core/spike_frequency_adaptation.h"
-#include "core/stdp.h"
-#include "core/synapse_table.h"
+#include "neuron/cell_types.h"
+#include "neuron/intrinsic_homeostasis.h"
+#include "diagnostics/log.h"
+#include "sensorimotor/motor_output.h"
+#include "neuron/neuron_array.h"
+#include "parametric/parametric_gen.h"
+#include "neuron/spike_frequency_adaptation.h"
+#include "plasticity/stdp.h"
+#include "synapse/synapse_table.h"
 #include "twinning_result.h"
 
 namespace mechabrain {

@@ -3,10 +3,10 @@
 
 #include <cmath>
 #include <vector>
-#include "io/channel.h"
-#include "core/log.h"
-#include "core/neuron_array.h"
-#include "core/synapse_table.h"
+#include "bridge_protocol/channel.h"
+#include "diagnostics/log.h"
+#include "neuron/neuron_array.h"
+#include "synapse/synapse_table.h"
 
 namespace mechabrain {
 

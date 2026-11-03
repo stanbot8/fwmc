@@ -3,15 +3,15 @@
 
 #include <chrono>
 #include <memory>
-#include "io/channel.h"
+#include "bridge_protocol/channel.h"
 #include "bridge/shadow_tracker.h"
 #include "bridge/neuron_replacer.h"
-#include "bridge/optogenetic_writer.h"
+#include "optogenetics/optogenetic_writer.h"
 #include "bridge/validation.h"
-#include "core/log.h"
-#include "core/neuron_array.h"
-#include "core/synapse_table.h"
-#include "core/izhikevich.h"
+#include "diagnostics/log.h"
+#include "neuron/neuron_array.h"
+#include "synapse/synapse_table.h"
+#include "neuron/izhikevich.h"
 
 namespace mechabrain {
 

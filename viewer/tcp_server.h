@@ -14,9 +14,9 @@
 #include <cstdio>
 #include <cstring>
 #include <vector>
-#include "io/protocol.h"
+#include "bridge_protocol/protocol.h"
 #include "bridge/tcp_bridge.h"
-#include "core/motor_output.h"
+#include "sensorimotor/motor_output.h"
 
 #ifdef _WIN32
   #ifndef WIN32_LEAN_AND_MEAN

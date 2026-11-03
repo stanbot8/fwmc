@@ -6,8 +6,8 @@
 #include <cstdint>
 #include <vector>
 
-#include "experiments/01_conditioning.h"
-#include "core/log.h"
+#include "scenarios/01_conditioning.h"
+#include "diagnostics/log.h"
 
 namespace fwmc {
 using namespace mechabrain;

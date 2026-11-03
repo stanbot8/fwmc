@@ -5,8 +5,8 @@
 #include <deque>
 #include <numeric>
 #include <vector>
-#include "io/channel.h"
-#include "core/neuron_array.h"
+#include "bridge_protocol/channel.h"
+#include "neuron/neuron_array.h"
 
 namespace mechabrain {
 

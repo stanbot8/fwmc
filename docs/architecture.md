@@ -326,7 +326,7 @@ None required. The project uses only the C++ standard library (C++23), optional 
 
 ### Adding a New Neuron Model
 
-1. Define a parameter struct (e.g., `AdExParams`) in a new header under `src/core/`
+1. Define a parameter struct (e.g., `AdExParams`) in a new header under `mechabrain/neuron/`
 2. Implement a step function with the same signature pattern as `IzhikevichStep`: takes `NeuronArray&`, `float dt_ms`, `float sim_time_ms`, and the params struct
 3. Operate on the existing `NeuronArray` fields (`v`, `u`, `i_syn`, `i_ext`, `spiked`, `last_spike_time`)
 4. Add OpenMP parallelization for neuron counts > 10K

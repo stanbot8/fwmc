@@ -35,7 +35,7 @@ target_link_libraries(imgui PUBLIC glfw glad)
 target_compile_definitions(imgui PUBLIC IMGUI_IMPL_OPENGL_LOADER_GLAD2)
 
 # Brain model headers (for brain_sdf.h, voxel_grid.h, neural_field.h)
-set(BRAIN_MODEL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../brain-model")
+set(BRAIN_MODEL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../mechabrain")
 
 # --- Optional: MuJoCo body simulation (NeuroMechFly) ---
 option(FWMC_BODY_SIM "Build with MuJoCo body simulation" ON)
@@ -131,7 +131,7 @@ if(FWMC_BODY_SIM)
 endif()
 
 # flygame headers (CPG, walk data) for the body sim.
-set(NMFLY_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../flygame/cpp/src")
+set(NMFLY_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../mecha-fly/core")
 
 # Viewer executable
 add_executable(fwmc-viewer viewer.cc)

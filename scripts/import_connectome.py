@@ -41,7 +41,7 @@ import numpy as np
 # Constants
 # ---------------------------------------------------------------------------
 
-# CellType enum values matching src/core/experiment_config.h
+# CellType enum values matching experiment/experiment_config.h
 CELL_TYPE_ENUM = {
     "generic":            0,
     "kenyon_cell":        1,  "kc": 1,

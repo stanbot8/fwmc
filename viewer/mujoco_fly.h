@@ -19,8 +19,8 @@
 #include <mujoco/mujoco.h>
 #include <glad/gl.h>
 
-#include "core/motor_output.h"
-#include "core/platform.h"
+#include "sensorimotor/motor_output.h"
+#include "build_info/platform.h"
 
 namespace fwmc {
 

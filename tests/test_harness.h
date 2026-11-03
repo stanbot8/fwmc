@@ -17,7 +17,7 @@
 #include <direct.h>
 #endif
 
-#include "core/log.h"
+#include "diagnostics/log.h"
 
 namespace fwmc {}
 using namespace fwmc;

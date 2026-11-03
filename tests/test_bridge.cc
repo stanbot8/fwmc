@@ -2,19 +2,19 @@
 // twin bridge, stimulus, calibrator, neuromodulation, latency, round-trip improvements
 #include "test_harness.h"
 
-#include "core/neuron_array.h"
-#include "core/synapse_table.h"
-#include "core/izhikevich.h"
-#include "core/stdp.h"
-#include "io/channel.h"
+#include "neuron/neuron_array.h"
+#include "synapse/synapse_table.h"
+#include "neuron/izhikevich.h"
+#include "plasticity/stdp.h"
+#include "bridge_protocol/channel.h"
 #include "bridge/calibrator.h"
-#include "io/spike_decoder.h"
+#include "bridge_protocol/spike_decoder.h"
 #include "bridge/shadow_tracker.h"
 #include "bridge/neuron_replacer.h"
-#include "bridge/optogenetic_writer.h"
-#include "io/stimulus.h"
+#include "optogenetics/optogenetic_writer.h"
+#include "experiment/stimulus.h"
 #include "bridge/twin_bridge.h"
-#include "core/experiment_config.h"
+#include "experiment/experiment_config.h"
 #include "optogenetics/optogenetics.h"
 
 // ===== OptogeneticWriter tests =====
@@ -1118,7 +1118,7 @@ TEST(adaptive_boundary_reverse_only) {
 
 // ===== Opsin model tests =====
 
-#include "bridge/opsin_model.h"
+#include "optogenetics/opsin_model.h"
 
 TEST(opsin_chr2_params) {
   auto p = ParamsForOpsin(OpsinType::kChR2);
@@ -1213,7 +1213,7 @@ TEST(opsin_inhibitory_hyperpolarizes) {
 
 // ===== Light model tests =====
 
-#include "bridge/light_model.h"
+#include "optogenetics/light_model.h"
 
 TEST(light_beer_lambert_attenuation) {
   LightModel lm;
@@ -1670,7 +1670,7 @@ TEST(bridge_self_test_result_struct) {
 
 // ===== Protocol wire-format tests =====
 
-#include "io/protocol.h"
+#include "bridge_protocol/protocol.h"
 #include "bridge/tcp_bridge.h"
 #include <cmath>
 #include <cstring>

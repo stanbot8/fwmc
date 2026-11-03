@@ -28,7 +28,7 @@ from scipy import signal
 
 
 # ---------------------------------------------------------------------------
-# CellType enum (mirrors src/core/experiment_config.h)
+# CellType enum (mirrors experiment/experiment_config.h)
 # ---------------------------------------------------------------------------
 CELL_TYPE_GENERIC = 0
 CELL_TYPE_KC = 1          # Kenyon Cell

@@ -12,8 +12,8 @@
 #include <functional>
 #include <string>
 #include <vector>
-#include "io/channel.h"
-#include "io/protocol.h"
+#include "bridge_protocol/channel.h"
+#include "bridge_protocol/protocol.h"
 
 namespace mechabrain {
 

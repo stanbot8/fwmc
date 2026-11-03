@@ -9,7 +9,7 @@ All public types reside in the `fwmc` and `mechabrain` namespaces. Include the r
 ## Core Data Structures
 
 ### NeuronArray
-**Header**: `core/neuron_array.h`
+**Header**: `neuron/neuron_array.h`
 
 Structure-of-arrays neuron storage. Each array index `i` refers to the same neuron. Fields include membrane potential `v` (mV), recovery variable `u`, synaptic input `i_syn`, external current `i_ext`, spike flag `spiked` (uint8), FlyWire root ID, 3D position `(x, y, z)`, cell type and region indices, neuromodulator concentrations `(dopamine, serotonin, octopamine)`, and `last_spike_time`.
 
@@ -25,7 +25,7 @@ int n = neurons.CountSpikes();
 ```
 
 ### SynapseTable
-**Header**: `core/synapse_table.h`
+**Header**: `synapse/synapse_table.h`
 
 CSR (Compressed Sparse Row) synapse storage. Sorted by pre-synaptic neuron for cache-friendly spike propagation. Fields: `row_ptr` (CSR index), `post` (post-synaptic indices), `weight`, `nt_type` (NTType enum).
 
@@ -41,27 +41,27 @@ synapses.PropagateSpikes(neurons.spiked.data(), neurons.i_syn.data(), 1.0f);
 ```
 
 ### IzhikevichParams
-**Header**: `core/izhikevich.h`
+**Header**: `neuron/izhikevich.h`
 
 Parameters for the Izhikevich neuron model: `a` (recovery rate, default 0.02), `b` (recovery sensitivity, default 0.2), `c` (reset voltage, default -65 mV), `d` (after-spike reset increment, default 8), `v_thresh` (spike threshold, default 30 mV).
 
 ### LIFParams
-**Header**: `core/izhikevich.h`
+**Header**: `neuron/izhikevich.h`
 
 Parameters for the leaky integrate-and-fire model: `tau_ms` (membrane time constant, default 20), `v_rest` (resting potential, default -70 mV), `v_thresh` (spike threshold, default -55 mV), `v_reset` (reset voltage, default -70 mV), `r_membrane` (membrane resistance, default 10).
 
 ### STDPParams
-**Header**: `core/stdp.h`
+**Header**: `plasticity/stdp.h`
 
 STDP rule parameters: `a_plus` (potentiation amplitude, default 0.01), `a_minus` (depression amplitude, default 0.012), `tau_plus` / `tau_minus` (time constants, default 20 ms each), `w_min` / `w_max` (weight bounds, default 0 / 10), `dopamine_gated` (enable DA modulation, default false), `da_scale` (DA modulation strength, default 5.0).
 
 ### ExperimentConfig
-**Header**: `core/experiment_config.h`
+**Header**: `experiment/experiment_config.h`
 
 Complete experiment specification: metadata (name, fly strain, date, notes), simulation parameters (dt_ms, duration_ms, weight_scale, metrics_interval, enable_stdp), bridge mode (0=open-loop, 1=shadow, 2=closed-loop), replacement thresholds (monitor, bridge, resync), calibration settings (interval, learning rate), stimulus protocol (ordered list of `StimulusEvent`), data paths (connectome_dir, recording_input, output_dir), and recording options (record_spikes, record_voltages, record_shadow_metrics, record_per_neuron_error, recording_interval).
 
 ### StimulusEvent
-**Header**: `core/experiment_config.h`
+**Header**: `experiment/experiment_config.h`
 
 A timed stimulus event: `start_ms`, `end_ms`, `intensity` (normalized [0,1]), `label` (string), and `target_neurons` (vector of neuron indices).
 
@@ -70,7 +70,7 @@ A timed stimulus event: `start_ms`, `end_ms`, `intensity` (normalized [0,1]), `l
 ## Core Functions
 
 ### IzhikevichStep
-**Header**: `core/izhikevich.h`
+**Header**: `neuron/izhikevich.h`
 
 ```cpp
 void IzhikevichStep(NeuronArray& neurons, float dt_ms,
@@ -80,7 +80,7 @@ void IzhikevichStep(NeuronArray& neurons, float dt_ms,
 Advance all neurons by one timestep using the Izhikevich model with uniform parameters. Uses two half-step integration for stability. NaN/Inf guard resets divergent neurons. OpenMP parallelized for neuron counts > 10,000.
 
 ### IzhikevichStepHeterogeneous
-**Header**: `core/cell_types.h`
+**Header**: `neuron/cell_types.h`
 
 ```cpp
 void IzhikevichStepHeterogeneous(NeuronArray& neurons, float dt_ms,
@@ -91,7 +91,7 @@ void IzhikevichStepHeterogeneous(NeuronArray& neurons, float dt_ms,
 Same as `IzhikevichStep` but uses per-neuron parameters from a `CellTypeManager`. Required for parametric brains with multiple cell types.
 
 ### LIFStep
-**Header**: `core/izhikevich.h`
+**Header**: `neuron/izhikevich.h`
 
 ```cpp
 void LIFStep(NeuronArray& neurons, float dt_ms,
@@ -101,7 +101,7 @@ void LIFStep(NeuronArray& neurons, float dt_ms,
 Advance all neurons using the leaky integrate-and-fire model. Faster than Izhikevich but captures fewer firing patterns. NaN/Inf guard and OpenMP parallelization included.
 
 ### STDPUpdate
-**Header**: `core/stdp.h`
+**Header**: `plasticity/stdp.h`
 
 ```cpp
 void STDPUpdate(SynapseTable& synapses, const NeuronArray& neurons,
@@ -111,7 +111,7 @@ void STDPUpdate(SynapseTable& synapses, const NeuronArray& neurons,
 Update synaptic weights based on spike timing. For each synapse, compute timing difference between pre- and post-synaptic spikes and apply exponential potentiation or depression. If `p.dopamine_gated` is true, weight changes are scaled by the post-synaptic dopamine concentration. OpenMP parallelized over pre-synaptic neurons for >10k neurons (no write conflicts since CSR layout assigns each synapse to exactly one pre-neuron).
 
 ### NeuromodulatorUpdate
-**Header**: `core/stdp.h`
+**Header**: `plasticity/stdp.h`
 
 ```cpp
 void NeuromodulatorUpdate(NeuronArray& neurons,
@@ -121,7 +121,7 @@ void NeuromodulatorUpdate(NeuronArray& neurons,
 Decay existing neuromodulator concentrations and release from spiking neuromodulatory neurons. DAN neurons release dopamine to post-synaptic targets; fast-spiking interneurons release octopamine. All concentrations clamped to [0, 1].
 
 ### PropagateSpikes
-**Header**: `core/synapse_table.h` (member of `SynapseTable`)
+**Header**: `synapse/synapse_table.h` (member of `SynapseTable`)
 
 ```cpp
 void PropagateSpikes(const uint8_t* spiked, float* i_syn,
@@ -131,7 +131,7 @@ void PropagateSpikes(const uint8_t* spiked, float* i_syn,
 For each pre-synaptic neuron that spiked, traverse its outgoing CSR synapses and add `Sign(nt) * weight * weight_scale` to the post-synaptic `i_syn` accumulator. This is the computational hot loop. OpenMP parallelized over pre-synaptic neurons for >10k neurons, with `#pragma omp atomic` for i_syn accumulation.
 
 ### IzhikevichStepFast
-**Header**: `core/izhikevich.h`
+**Header**: `neuron/izhikevich.h`
 
 ```cpp
 void IzhikevichStepFast(NeuronArray& neurons, float dt_ms,
@@ -141,7 +141,7 @@ void IzhikevichStepFast(NeuronArray& neurons, float dt_ms,
 Dispatch function that selects AVX2-vectorized (`IzhikevichStepAVX2`, 8 neurons per iteration using `__m256` intrinsics with FMA) or scalar `IzhikevichStep` based on compile-time detection. ~87M neurons/sec on AVX2 hardware.
 
 ### ProprioMap
-**Header**: `core/proprioception.h`
+**Header**: `sensorimotor/proprioception.h`
 
 Assigns VNC neurons to proprioceptive sensory channels and injects body state as excitatory currents.
 
@@ -151,7 +151,7 @@ Assigns VNC neurons to proprioceptive sensory channels and injects body state as
 Supporting types: `ProprioConfig` (gain parameters), `ProprioState` (42 joint angles, 42 velocities, 6 contacts, 3 body velocity), `ReadProprioFromMuJoCo<MjModel, MjData>()` (template function extracting state from MuJoCo qpos/qvel/contacts).
 
 ### CPGOscillator
-**Header**: `core/cpg.h`
+**Header**: `sensorimotor/cpg.h`
 
 Central pattern generator injecting oscillatory current into VNC motor neurons for spontaneous rhythmic locomotion.
 
@@ -163,7 +163,7 @@ Central pattern generator injecting oscillatory current into VNC motor neurons f
 ## Connectome I/O
 
 ### ConnectomeLoader
-**Header**: `core/connectome_loader.h`
+**Header**: `connectome/connectome_loader.h`
 
 Static methods for loading binary connectome files.
 
@@ -178,7 +178,7 @@ auto sr = ConnectomeLoader::LoadSynapses("data/synapses.bin", neurons.n, synapse
 ```
 
 ### ConnectomeExport
-**Header**: `core/connectome_export.h`
+**Header**: `connectome/connectome_export.h`
 
 Static methods for writing binary connectome files.
 
@@ -318,7 +318,7 @@ Perturbation-based gradient-free weight optimizer for per-fly calibration.
 ## Parametric Generation
 
 ### ParametricGenerator
-**Header**: `core/parametric_gen.h`
+**Header**: `parametric/parametric_gen.h`
 
 Generates NeuronArray and SynapseTable from a BrainSpec.
 
@@ -338,14 +338,14 @@ gen.Generate(spec, neurons, synapses, types);
 ```
 
 ### BrainSpecLoader
-**Header**: `core/brain_spec_loader.h`
+**Header**: `parametric/brain_spec_loader.h`
 
 Parses `.brain` specification files into a `BrainSpec` struct. Supports region definitions, projections, stimuli, background noise (`background_mean`, `background_std`), and global parameters.
 
 - `static Result<BrainSpec> Load(const string& path)`:Parse a `.brain` file and return a BrainSpec.
 
 ### ParamSweep
-**Header**: `core/param_sweep.h`
+**Header**: `parameter_search/param_sweep.h`
 
 Parameter sweep engine for auto-tuning Izhikevich parameters.
 
@@ -360,7 +360,7 @@ Built-in scoring functions (in `fwmc::scoring` namespace):
 - `ScoreFn RealisticCV(float target_cv)`:Score based on coefficient of variation of spike timing.
 
 ### ParametricSync
-**Header**: `core/parametric_sync.h`
+**Header**: `parametric/parametric_sync.h`
 
 Adaptive sync engine for tuning a parametric model to match a reference brain.
 
@@ -374,7 +374,7 @@ Adaptive sync engine for tuning a parametric model to match a reference brain.
 ## Metrics and Plasticity
 
 ### RegionMetrics
-**Header**: `core/region_metrics.h`
+**Header**: `parametric/region_metrics.h`
 
 Per-region activity tracking during parametric brain simulation.
 
@@ -384,7 +384,7 @@ Per-region activity tracking during parametric brain simulation.
 - `void LogSummary() const`:Log cumulative statistics (total spikes, peak rate, mean fraction active) for all regions.
 
 ### ApplyStimuli (free function)
-**Header**: `core/region_metrics.h`
+**Header**: `parametric/region_metrics.h`
 
 ```cpp
 void ApplyStimuli(const vector<StimulusSpec>& stimuli,
@@ -395,7 +395,7 @@ void ApplyStimuli(const vector<StimulusSpec>& stimuli,
 Apply parametric stimulus specifications to neurons based on region ranges. Only active stimuli (within their time window) inject current.
 
 ### StructuralPlasticity
-**Header**: `core/structural_plasticity.h`
+**Header**: `plasticity/structural_plasticity.h`
 
 Synapse pruning and sprouting.
 
@@ -406,7 +406,7 @@ Synapse pruning and sprouting.
 Configuration via `StructuralPlasticity::Config`: `prune_threshold` (default 0.05), `sprout_rate` (default 0.001), `update_interval` (default 5000 steps), `max_synapses_per_neuron` (default 100).
 
 ### GapJunctionTable
-**Header**: `core/gap_junctions.h`
+**Header**: `synapse/gap_junctions.h`
 
 Electrical gap junction storage. Bidirectional current `I = g * (Vb - Va)` between connected neurons.
 
@@ -415,7 +415,7 @@ Electrical gap junction storage. Bidirectional current `I = g * (Vb - Va)` betwe
 - `void BuildFromRegion(const NeuronArray& neurons, uint8_t region, float density, float g_default, uint32_t seed)`: Connect all neuron pairs within a region with probability `density`.
 
 ### UpdateSTP
-**Header**: `core/short_term_plasticity.h`
+**Header**: `synapse/short_term_plasticity.h`
 
 Tsodyks-Markram short-term plasticity update for SynapseTable.
 
@@ -425,7 +425,7 @@ Tsodyks-Markram short-term plasticity update for SynapseTable.
 - `float MeanSTPUtilization(const SynapseTable&)`, `float MeanSTPResources(const SynapseTable&)`: Diagnostics.
 
 ### NWBExporter
-**Header**: `core/nwb_export.h`
+**Header**: `recording/nwb_export.h`
 
 Lightweight NWB-compatible exporter producing CSV spike/voltage files and JSON session metadata.
 
@@ -436,7 +436,7 @@ Lightweight NWB-compatible exporter producing CSV spike/voltage files and JSON s
 - `void EndSession()`: Flush CSVs, write `session.nwb.json` with NWB 2.7 schema.
 
 ### CellTypeManager
-**Header**: `core/cell_types.h`
+**Header**: `neuron/cell_types.h`
 
 Manages per-neuron Izhikevich parameters based on cell type assignments.
 
@@ -449,7 +449,7 @@ Manages per-neuron Izhikevich parameters based on cell type assignments.
 ## Checkpoint and Recording
 
 ### Checkpoint
-**Header**: `core/checkpoint.h`
+**Header**: `recording/checkpoint.h`
 
 Binary checkpoint save/load for full simulation state.
 
@@ -457,7 +457,7 @@ Binary checkpoint save/load for full simulation state.
 - `static bool Load(const string& path, float& sim_time_ms, int& total_steps, int& total_resyncs, NeuronArray&, SynapseTable&, NeuronReplacer&, ShadowTracker&)`:Load state. Validates magic number, version, and size consistency. Returns true on success.
 
 ### Recorder
-**Header**: `core/recorder.h`
+**Header**: `recording/recorder.h`
 
 Binary and CSV recording to disk.
 

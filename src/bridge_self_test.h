@@ -10,11 +10,11 @@
 
 #include "bridge/calibrator.h"
 #include "bridge/twin_bridge.h"
-#include "core/cell_types.h"
-#include "core/log.h"
-#include "core/neuron_array.h"
-#include "core/parametric_gen.h"
-#include "core/synapse_table.h"
+#include "neuron/cell_types.h"
+#include "diagnostics/log.h"
+#include "neuron/neuron_array.h"
+#include "parametric/parametric_gen.h"
+#include "synapse/synapse_table.h"
 
 namespace fwmc {
 using namespace mechabrain;

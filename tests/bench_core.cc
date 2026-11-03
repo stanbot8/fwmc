@@ -4,13 +4,13 @@
 #include <random>
 #include <vector>
 
-#include "core/neuron_array.h"
-#include "core/synapse_table.h"
-#include "core/izhikevich.h"
-#include "core/stdp.h"
-#include "core/parametric_gen.h"
+#include "neuron/neuron_array.h"
+#include "synapse/synapse_table.h"
+#include "neuron/izhikevich.h"
+#include "plasticity/stdp.h"
+#include "parametric/parametric_gen.h"
 #include "bridge/twin_bridge.h"
-#include "bridge/opsin_model.h"
+#include "optogenetics/opsin_model.h"
 #include "bridge/validation.h"
 
 namespace fwmc {}

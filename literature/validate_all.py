@@ -80,7 +80,7 @@ def check_sources() -> bool:
 # Spike data helpers
 # ===================================================================
 
-# Cell type constants (mirrors src/core/experiment_config.h)
+# Cell type constants (mirrors experiment/experiment_config.h)
 _CELL_TYPES = {
     0: "Generic", 1: "KC", 2: "MBON", 3: "MBON", 4: "MBON",
     5: "DAN", 6: "DAN", 7: "PN", 8: "PN", 9: "LN", 10: "ORN",

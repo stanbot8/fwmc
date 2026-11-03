@@ -376,13 +376,18 @@ Two self-contained demos validate the core scientific claims without requiring c
 ## Project structure
 
 ```
-../mechabrain/                 All mechanistic brain code (header-only C++23)
-  core/                       Neuron dynamics, synapses, plasticity, proprioception, CPG
+../mechabrain/                 All mechanistic brain code (header-only C++23), one folder per
+                              domain; ../DOMAINS.md lists each and what it may use
+  neuron/ synapse/ plasticity/ Neuron dynamics, synapses, learning rules
+  connectome/ parametric/     Real and generated connectomes
+  published_models/           Reproduced published models (connectome LIF, nerve cord rate model)
+  sensorimotor/               Descending readout, proprioception, CPG
+  bridge_protocol/            Wire protocol and spike decoding for the biological bridge
+  optogenetics/               Opsin kinetics, light, stimulation writer and optimizer
   tissue/                     Procedural 3D brain volume and Wilson-Cowan neural field
-  bridge/                     Bidirectional bridge: spike decoding, optogenetics, shadow tracking
+  scenarios/                  Structured neuroscience experiments
   cuda/                       GPU kernels (Izhikevich, spike propagation, STDP)
-  experiments/                11 structured neuroscience experiments
-  optogenetics/               Opsin kinetics, stimulation optimization, hardware I/O
+src/bridge/                   Twin bridge: shadow tracking, neuron replacement, validation
 src/
   fwmc.cc                     Entry point and CLI
   experiment_runner.h         Top-level experiment orchestrator

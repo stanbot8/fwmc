@@ -49,7 +49,7 @@ else()
   message(STATUS "CUDA not found, CPU-only build")
 endif()
 
-include_directories(src ../mechabrain ../optogenetics ..)
+include_directories(src ../mechabrain)
 
 # CUDA kernel library (only when CUDA is available)
 if(CMAKE_CUDA_COMPILER)
@@ -80,50 +80,6 @@ endif()
 # Tests: each test file is a separate executable
 enable_testing()
 include_directories(tests)
-
-# Mechabrain core tests
-set(MECHABRAIN_TEST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../mechabrain/tests")
-foreach(test_file
-    ${MECHABRAIN_TEST_DIR}/test_brain_sim.cc
-    ${MECHABRAIN_TEST_DIR}/test_core.cc
-    ${MECHABRAIN_TEST_DIR}/test_parametric.cc
-    ${MECHABRAIN_TEST_DIR}/test_tissue.cc)
-  if(EXISTS "${test_file}")
-    get_filename_component(test_name ${test_file} NAME_WE)
-    add_executable(${test_name} ${test_file})
-    target_include_directories(${test_name} PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/../mechabrain
-        ${MECHABRAIN_TEST_DIR})
-    if(NOT MSVC)
-      target_link_libraries(${test_name} PRIVATE pthread)
-    endif()
-    if(OpenMP_CXX_FOUND)
-      target_link_libraries(${test_name} PRIVATE OpenMP::OpenMP_CXX)
-    endif()
-    add_test(NAME ${test_name} COMMAND ${test_name})
-  endif()
-endforeach()
-
-# Optogenetics tests
-set(OPTO_TEST_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../optogenetics/tests")
-foreach(test_file
-    ${OPTO_TEST_DIR}/test_optogenetics.cc)
-  if(EXISTS "${test_file}")
-    get_filename_component(test_name ${test_file} NAME_WE)
-    add_executable(${test_name} ${test_file})
-    target_include_directories(${test_name} PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/../mechabrain
-        ${CMAKE_CURRENT_SOURCE_DIR}/../optogenetics
-        ${OPTO_TEST_DIR})
-    if(NOT MSVC)
-      target_link_libraries(${test_name} PRIVATE pthread)
-    endif()
-    if(OpenMP_CXX_FOUND)
-      target_link_libraries(${test_name} PRIVATE OpenMP::OpenMP_CXX)
-    endif()
-    add_test(NAME ${test_name} COMMAND ${test_name})
-  endif()
-endforeach()
 
 # Bridge tests
 foreach(test_file tests/test_bridge.cc)

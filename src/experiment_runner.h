@@ -6,22 +6,22 @@
 #include <string>
 #include <vector>
 
-#include "io/channel.h"
+#include "bridge_protocol/channel.h"
 #include "bridge/bridge_checkpoint.h"
 #include "bridge/calibrator.h"
 #include "bridge/file_read_channel.h"
-#include "io/stimulus.h"
+#include "experiment/stimulus.h"
 #include "bridge/twin_bridge.h"
-#include "core/checkpoint.h"
-#include "core/connectome_loader.h"
-#include "core/connectome_stats.h"
-#include "core/experiment_config.h"
-#include "core/log.h"
-#include "core/intrinsic_homeostasis.h"
-#include "core/motor_output.h"
-#include "core/rate_monitor.h"
-#include "core/recorder.h"
-#include "core/stdp.h"
+#include "recording/checkpoint.h"
+#include "connectome/connectome_loader.h"
+#include "connectome/connectome_stats.h"
+#include "experiment/experiment_config.h"
+#include "diagnostics/log.h"
+#include "neuron/intrinsic_homeostasis.h"
+#include "sensorimotor/motor_output.h"
+#include "analysis/rate_monitor.h"
+#include "recording/recorder.h"
+#include "plasticity/stdp.h"
 
 namespace fwmc {
 using namespace mechabrain;
