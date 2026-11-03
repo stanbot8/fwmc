@@ -3,10 +3,10 @@
 
 #include <chrono>
 #include <memory>
-#include "bridge_protocol/channel.h"
+#include "bridge/channel.h"
 #include "bridge/shadow_tracker.h"
 #include "bridge/neuron_replacer.h"
-#include "optogenetics/optogenetic_writer.h"
+#include "bridge/optogenetic_writer.h"
 #include "bridge/validation.h"
 #include "diagnostics/log.h"
 #include "neuron/neuron_array.h"

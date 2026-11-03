@@ -42,16 +42,16 @@
 #include "scenarios/04_whisker.h"
 #include "scenarios/05_prey_capture.h"
 #include "scenarios/06_courtship.h"
-#include "07_twinning.h"
+#include "scenarios/07_twinning.h"
 #include "scenarios/08_ablation.h"
 #include "scenarios/09_compensated_ablation.h"
 #include "scenarios/10_grooming.h"
 #include "scenarios/11_sleep.h"
 #include "multi_trial.h"
 #include "bridge_self_test.h"
-#include "optogenetics/optogenetics.h"
-#include "optogenetics/optimizer.h"
-#include "optogenetics/opto_io.h"
+#include "opto_experiment/opto_experiment.h"
+#include "opto_experiment/optimizer.h"
+#include "opto_experiment/opto_io.h"
 
 namespace fwmc {
 using namespace mechabrain;

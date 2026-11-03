@@ -33,7 +33,7 @@
 #include "synapse/short_term_plasticity.h"
 #include "sensorimotor/cpg.h"
 #include "sensorimotor/proprioception.h"
-#include "recording/nwb_export.h"
+#include "recording/csv_export.h"
 #include "parametric/sim_features.h"
 #include "neuron/temperature.h"
 #include "neuron/spike_frequency_adaptation.h"

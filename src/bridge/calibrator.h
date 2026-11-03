@@ -3,7 +3,7 @@
 
 #include <cmath>
 #include <vector>
-#include "bridge_protocol/channel.h"
+#include "bridge/channel.h"
 #include "diagnostics/log.h"
 #include "neuron/neuron_array.h"
 #include "synapse/synapse_table.h"

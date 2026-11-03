@@ -4,7 +4,7 @@ Planned experiments for validating the brain simulator and bridging hardware.
 Each experiment is self-contained: generates its own circuit, runs a protocol,
 and produces quantitative readouts against published literature.
 
-All experiment files live in `src/experiments/` with numbered prefixes.
+All experiment files live in `src/scenarios/` with numbered prefixes.
 
 ## Status Key
 
@@ -17,28 +17,28 @@ All experiment files live in `src/experiments/` with numbered prefixes.
 ## Tier 1: Drosophila Circuits (Primary Target)
 
 ### [x] 01 - Olfactory Conditioning (Mushroom Body)
-**File**: `src/experiments/01_conditioning.h`
+**File**: `src/scenarios/01_conditioning.h`
 **Circuit**: ORN (100) -> PN (50) -> KC (500) -> MBON (20) + DAN (20)
 **Protocol**: Pre-test, 5 CS+/US training trials, 5 CS- trials, post-test
 **Readouts**: Learning index, discrimination index, KC->MBON weight changes
 **Literature**: Aso & Rubin 2016, Handler et al. 2019, Cognigni et al. 2018
 
 ### [x] 02 - Visual Looming Escape
-**File**: `src/experiments/02_visual_escape.h` | **CLI**: `--visual-escape`, `--escape-optimize`
+**File**: `src/scenarios/02_visual_escape.h` | **CLI**: `--visual-escape`, `--escape-optimize`
 **Circuit**: Photo (100) -> LC (200) -> LPLC2 (20) -> GF (2) -> MN (20) + INH (30)
 **Protocol**: Expanding disc (looming) stimulus, corrected collision time from start_angle_deg
 **Readouts**: Escape latency=88.5ms (lit: 30-150ms), angle=25.5deg (lit: 20-90deg)
 **Literature**: Fotowat & Bhatt 2015, von Reyn et al. 2017, Ache et al. 2019
 
 ### [x] 03 - Central Complex Navigation
-**File**: `src/experiments/03_navigation.h` | **CLI**: `--navigation`, `--nav-optimize`
+**File**: `src/scenarios/03_navigation.h` | **CLI**: `--navigation`, `--nav-optimize`
 **Circuit**: Ring (16) -> EPG (16) <-> PEN (16) + Delta7 (16) -> PFL (32) -> FC (20)
 **Protocol**: Gradual bar rotation + darkness persistence test, auto-tuned via ExperimentOptimizer
 **Readouts**: Heading error=2.5deg (target <30), dark_err=8.7deg (target <60), R2=0.998, bump=2.6
 **Literature**: Kim et al. 2017, Green et al. 2017, Seelig & Jayaraman 2015
 
 ### [x] 06 - Courtship Song Generation
-**File**: `src/experiments/06_courtship.h` | **CLI**: `--courtship`
+**File**: `src/scenarios/06_courtship.h` | **CLI**: `--courtship`
 **Circuit**: P1 (10) -> pIP10 (20) -> dPR1 (10) + vPR6/vPR9 (10/10) -> MN_pulse (15) + MN_sine (15)
 **Protocol**: P1 activation, measure pulse song vs. sine song generation
 **Readouts**: Inter-pulse interval (44.5ms, lit: 30-45ms), carrier frequency, song bout duration
@@ -61,7 +61,7 @@ All experiment files live in `src/experiments/` with numbered prefixes.
 ## Tier 2: Multi-Species (Scaling Validation)
 
 ### [~] 04 - Mouse Barrel Cortex Whisker Response
-**File**: `src/experiments/04_whisker.h` | **CLI**: `--whisker`
+**File**: `src/scenarios/04_whisker.h` | **CLI**: `--whisker`
 **Circuit**: VPM thalamus -> L4 barrels -> L2/3 -> L5 output
 **Spec**: `examples/mouse_cortical_column.brain` (2380 neurons)
 **Protocol**: Brief whisker deflection, measure cortical response latency
@@ -69,7 +69,7 @@ All experiment files live in `src/experiments/` with numbered prefixes.
 **Literature**: Petersen 2007, Lefort et al. 2009, Constantinople & Bruno 2013
 
 ### [~] 05 - Zebrafish Prey Capture
-**File**: `src/experiments/05_prey_capture.h` | **CLI**: `--prey-capture`
+**File**: `src/scenarios/05_prey_capture.h` | **CLI**: `--prey-capture`
 **Circuit**: Retina -> tectum PVN/SIN -> pretectum -> hindbrain motor
 **Spec**: `examples/zebrafish_optic_tectum.brain` (5000 neurons)
 **Protocol**: Moving dot stimulus (prey-like), measure tectal response and J-turn
@@ -92,17 +92,17 @@ All experiment files live in `src/experiments/` with numbered prefixes.
 **Readouts**: Correlation, RMSE, replacement fraction, resync count
 
 ### [x] Optogenetics Experiment
-**File**: `optogenetics/optogenetics.h`
+**File**: `src/opto_experiment/opto_experiment.h`
 **Protocol**: Photostimulation of target region with safety monitoring
 **Readouts**: Modulation index, off-target rate, desensitization, energy per neuron
 
 ### [x] Optogenetics Optimizer
-**File**: `optogenetics/optimizer.h`
+**File**: `src/opto_experiment/optimizer.h`
 **Protocol**: CMA-ES parameter search over laser power, fraction, timing
 **Readouts**: Best objective score, optimal parameters, convergence curve
 
 ### [x] 07 - Full Twinning Demo (Phase 1-3)
-**File**: `src/experiments/07_twinning.h` | **CLI**: `--twinning`
+**File**: `src/scenarios/07_twinning.h` | **CLI**: `--twinning`
 **Circuit**: Mushroom body (690 neurons) trained via CS+/US conditioning
 **Protocol**:
 1. Train circuit (5 CS+/US trials, STDP), validate learning (LI=4.9)
@@ -115,7 +115,7 @@ All experiment files live in `src/experiments/` with numbered prefixes.
 (MBON response magnitude) is the meaningful continuity metric.
 
 ### [x] 08 - Ablation Study (KC Degradation Curve)
-**File**: `src/experiments/08_ablation.h` | **CLI**: `--ablation`
+**File**: `src/scenarios/08_ablation.h` | **CLI**: `--ablation`
 **Circuit**: Mushroom body (690 neurons, 17K synapses) trained via dopamine-gated STDP
 **Protocol**:
 1. Train MB circuit (5 CS+/US trials with three-factor STDP)
@@ -130,7 +130,7 @@ the replacement rate budget for neural prosthesis.
 **Literature**: Hige et al. 2015, Caron et al. 2013, Aso & Rubin 2016
 
 ### [x] 09 - Compensated Ablation (Neural Prosthesis Demo)
-**File**: `src/experiments/09_compensated_ablation.h` | **CLI**: `--compensated`
+**File**: `src/scenarios/09_compensated_ablation.h` | **CLI**: `--compensated`
 **Circuit**: Mushroom body (690 neurons, 17K synapses) trained via dopamine-gated STDP
 **Protocol**:
 1. Train MB circuit, measure post-training CS+ baseline

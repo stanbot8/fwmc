@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-#include "bridge_protocol/channel.h"
+#include "bridge/channel.h"
 #include "bridge/bridge_checkpoint.h"
 #include "bridge/calibrator.h"
 #include "bridge/file_read_channel.h"

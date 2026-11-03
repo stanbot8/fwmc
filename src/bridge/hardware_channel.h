@@ -6,7 +6,7 @@
 #include <functional>
 #include <string>
 #include <vector>
-#include "bridge_protocol/channel.h"
+#include "bridge/channel.h"
 
 namespace mechabrain {
 

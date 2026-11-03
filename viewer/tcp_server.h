@@ -14,7 +14,7 @@
 #include <cstdio>
 #include <cstring>
 #include <vector>
-#include "bridge_protocol/protocol.h"
+#include "bridge/protocol.h"
 #include "bridge/tcp_bridge.h"
 #include "sensorimotor/motor_output.h"
 

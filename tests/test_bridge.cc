@@ -6,16 +6,16 @@
 #include "synapse/synapse_table.h"
 #include "neuron/izhikevich.h"
 #include "plasticity/stdp.h"
-#include "bridge_protocol/channel.h"
+#include "bridge/channel.h"
 #include "bridge/calibrator.h"
-#include "bridge_protocol/spike_decoder.h"
+#include "bridge/spike_decoder.h"
 #include "bridge/shadow_tracker.h"
 #include "bridge/neuron_replacer.h"
-#include "optogenetics/optogenetic_writer.h"
+#include "bridge/optogenetic_writer.h"
 #include "experiment/stimulus.h"
 #include "bridge/twin_bridge.h"
 #include "experiment/experiment_config.h"
-#include "optogenetics/optogenetics.h"
+#include "opto_experiment/opto_experiment.h"
 
 // ===== OptogeneticWriter tests =====
 
@@ -1678,7 +1678,7 @@ TEST(bridge_self_test_result_struct) {
 
 // ===== Protocol wire-format tests =====
 
-#include "bridge_protocol/protocol.h"
+#include "bridge/protocol.h"
 #include "bridge/tcp_bridge.h"
 #include <cmath>
 #include <cstring>
@@ -1998,7 +1998,7 @@ TEST(opto_experiment_species_params) {
 
 // ===== OptogeneticsOptimizer tests =====
 
-#include "optogenetics/optimizer.h"
+#include "opto_experiment/optimizer.h"
 
 TEST(opto_optimizer_runs) {
   // Optimizer should complete and return trials.
@@ -2105,7 +2105,7 @@ TEST(opto_optimizer_apply_params) {
 
 // ===== Opto I/O tests =====
 
-#include "optogenetics/opto_io.h"
+#include "opto_experiment/opto_io.h"
 
 TEST(opto_io_result_roundtrip) {
   OptogeneticsResult orig;

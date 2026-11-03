@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
-#include "bridge_protocol/channel.h"
+#include "bridge/channel.h"
 #include "diagnostics/log.h"
 
 namespace mechabrain {

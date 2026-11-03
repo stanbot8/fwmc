@@ -424,16 +424,16 @@ Tsodyks-Markram short-term plasticity update for SynapseTable.
 - `STPParams STPFacilitating()`, `STPDepressing()`, `STPCombined()`: Preset factories.
 - `float MeanSTPUtilization(const SynapseTable&)`, `float MeanSTPResources(const SynapseTable&)`: Diagnostics.
 
-### NWBExporter
-**Header**: `recording/nwb_export.h`
+### CsvExporter
+**Header**: `recording/csv_export.h`
 
-Lightweight NWB-compatible exporter producing CSV spike/voltage files and JSON session metadata.
+CSV spike and voltage files and JSON session metadata (field names after NWB; not NWB files).
 
 - `bool BeginSession(const string& dir, const string& description, const NeuronArray& neurons)`: Create output directory, open CSVs, snapshot neuron metadata.
 - `void SetVoltageSubset(const vector<uint32_t>& neuron_indices)`: Configure which neurons get voltage traces.
 - `void RecordTimestep(float time_ms, const NeuronArray& neurons)`: Record spikes and voltages for one step.
 - `void AddStimulus(float start_ms, float stop_ms, const string& name, const string& desc)`: Register stimulus for metadata.
-- `void EndSession()`: Flush CSVs, write `session.nwb.json` with NWB 2.7 schema.
+- `void EndSession()`: Flush CSVs, write `session.json` with NWB-style fields.
 
 ### CellTypeManager
 **Header**: `neuron/cell_types.h`

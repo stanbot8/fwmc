@@ -8,7 +8,7 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
-#include "bridge_protocol/channel.h"
+#include "bridge/channel.h"
 #include "neuron/neuron_array.h"
 
 namespace mechabrain {

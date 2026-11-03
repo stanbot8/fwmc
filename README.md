@@ -383,12 +383,13 @@ Spike correlation between the twin and the recording stays near 0, so no neuron 
   connectome/ parametric/     Real and generated connectomes
   published_models/           Reproduced published models (connectome LIF, nerve cord rate model)
   sensorimotor/               Descending readout, proprioception, CPG
-  bridge_protocol/            Wire protocol and spike decoding for the biological bridge
-  optogenetics/               Opsin kinetics, light, stimulation writer and optimizer
+  optogenetics/               Opsin kinetics and light propagation
   tissue/                     Procedural 3D brain volume and Wilson-Cowan neural field
-  scenarios/                  Structured neuroscience experiments
   cuda/                       GPU kernels (Izhikevich, spike propagation, STDP)
-src/bridge/                   Twin bridge: shadow tracking, neuron replacement, validation
+src/bridge/                   Twin bridge: wire protocol, channels, spike decoding, stimulation writer,
+                              shadow tracking, neuron replacement, validation
+src/scenarios/                Numbered neuroscience experiments (01 to 11)
+src/opto_experiment/          Optogenetics experiment runner, optimizer and config files
 src/
   fwmc.cc                     Entry point and CLI
   experiment_runner.h         Top-level experiment orchestrator
@@ -560,27 +561,28 @@ Export parametric brains to the same binary format used by direct mode, enabling
 
 ---
 
-## NWB-compatible data export
+## CSV data export
 
-Export simulation results in [Neurodata Without Borders](https://www.nwb.org/) compatible format (no HDF5 dependency):
+Export spikes, voltages and session metadata as CSV and JSON (no HDF5 dependency). The metadata uses
+[NWB](https://www.nwb.org/) field names, but these are not NWB files; flygame's `nwb_export/` writes real NWB:
 
 ```bash
 # In code:
-NWBExporter nwb;
-nwb.SetVoltageSubset({0, 1, 2, 3, 4});  // optional voltage traces
-nwb.BeginSession("output/", "Olfactory conditioning trial", neurons);
+CsvExporter csv;
+csv.SetVoltageSubset({0, 1, 2, 3, 4});  // optional voltage traces
+csv.BeginSession("output/", "Olfactory conditioning trial", neurons);
 // ... simulation loop ...
-nwb.RecordTimestep(time_ms, neurons);
-nwb.EndSession();
+csv.RecordTimestep(time_ms, neurons);
+csv.EndSession();
 ```
 
 Output files:
 
 | File | Format | Contents |
 |------|--------|----------|
-| `spikes.nwb.csv` | CSV | `neuron_id, spike_time_ms, region, cell_type` |
-| `voltages.nwb.csv` | CSV | `time_ms, neuron_0, neuron_1, ...` (configurable subset) |
-| `session.nwb.json` | JSON | NWB 2.7 session metadata: subject, units, stimuli, acquisition |
+| `spikes.csv` | CSV | `neuron_id, spike_time_ms, region, cell_type` |
+| `voltages.csv` | CSV | `time_ms, neuron_0, neuron_1, ...` (configurable subset) |
+| `session.json` | JSON | session metadata with NWB field names: subject, units, stimuli, acquisition |
 
 ---
 

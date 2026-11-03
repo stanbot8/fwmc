@@ -5,7 +5,7 @@
 #include <deque>
 #include <numeric>
 #include <vector>
-#include "bridge_protocol/channel.h"
+#include "bridge/channel.h"
 #include "neuron/neuron_array.h"
 
 namespace mechabrain {
