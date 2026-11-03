@@ -1996,6 +1996,15 @@ TEST(opto_optimizer_runs) {
   // Optimizer should complete and return trials.
   OptogeneticsOptimizer opt;
   opt.param_space = OptogeneticsOptimizer::DefaultParamSpace();
+  for (auto& p : opt.param_space) {  // same parameters, shorter trials
+    if (p.name == "n_pulses") p.max_val = 2.0f;
+    if (p.name == "stim_off_ms") p.max_val = 200.0f;
+  }
+
+  // One short pulse is enough to exercise the search; the default protocol is 3.5 s per trial.
+  opt.base_config.baseline_ms = 100.0f;
+  opt.base_config.n_pulses = 1;
+  opt.base_config.post_stim_ms = 100.0f;
 
   OptimizerConfig ocfg;
   ocfg.max_trials = 5;
@@ -2017,6 +2026,11 @@ TEST(opto_optimizer_improves) {
     {"target_fraction", 0.1f, 0.4f, 0.2f},
     {"stim_on_ms", 100.0f, 400.0f, 200.0f},
   };
+
+  // One short pulse is enough to exercise the search; the default protocol is 3.5 s per trial.
+  opt.base_config.baseline_ms = 100.0f;
+  opt.base_config.n_pulses = 1;
+  opt.base_config.post_stim_ms = 100.0f;
 
   OptimizerConfig ocfg;
   ocfg.max_trials = 12;

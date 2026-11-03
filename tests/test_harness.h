@@ -5,6 +5,7 @@
 // Each test file includes this header, defines TEST() functions,
 // and calls RUN_TESTS() from main().
 
+#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstdint>
@@ -63,9 +64,11 @@ inline int RunAllTests() {
 
   int passed = 0, failed = 0;
   for (auto& t : GetTests()) {
+    const auto start = std::chrono::steady_clock::now();
     try {
       t.fn();
-      printf("  PASS  %s\n", t.name);
+      printf("  PASS  %s  (%.0f ms)\n", t.name,
+             std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count());
       passed++;
     } catch (const std::exception& e) {
       printf("  FAIL  %s  (%s)\n", t.name, e.what());
