@@ -1548,6 +1548,7 @@ int main() {
                 if (gap_on) gap_junctions.PropagateGapCurrents(neurons);
                 if (stp_on) connectome.RecoverSTP(1.0f);
                 if (nmda_on) nmda.Step(neurons, 1.0f);
+                if (homeo_on) homeostasis.AddBias(neurons);
                 IzhikevichStepHeterogeneousFast(neurons, 1.0f, spike_time, cell_types);
                 if (sfa_on) sfa.Update(neurons, 1.0f);
                 if (neuromod_on) NeuromodulatorUpdate(neurons, connectome, 1.0f);

@@ -110,7 +110,7 @@ All experiment files live in `src/experiments/` with numbered prefixes.
 3. Closed-loop replacement (1000ms, progressive neuron advancement)
 4. Post-replacement behavioral test (CS+ response preservation)
 5. Ablation recovery (10% bio neurons killed, digital maintains behavior)
-**Readouts**: Behavioral continuity=1.000, CS+ 2343->2343 MBON spikes preserved
+**Readouts**: 0 neurons replaced with the replacer's own thresholds (verdict FAIL). The old continuity=1.000 came from zeroed thresholds and rerunning the same model.
 **Key insight**: Spike-level correlation is ~0 in chaotic spiking networks; behavioral
 (MBON response magnitude) is the meaningful continuity metric.
 

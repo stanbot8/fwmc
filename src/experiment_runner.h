@@ -185,6 +185,7 @@ struct ExperimentRunner {
       // Clear transient external input, then apply stimulus protocol
       bridge.digital.ClearExternalInput();
       stimulus.Apply(bridge.sim_time_ms, bridge.digital);
+      homeostasis.AddBias(bridge.digital);
 
       // Step the bridge
       bridge.Step();

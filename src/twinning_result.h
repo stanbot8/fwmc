@@ -47,15 +47,17 @@ struct TwinningResult {
   // 1. Learning happened (CS+ response increased from baseline)
   // 2. Behavioral continuity > 0.3 (digital twin preserves >30% of response)
   // 3. Bridge ran without crashing
+  // Continuity is only evidence of anything if some neurons were actually replaced. The post-replacement
+  // test reruns the same trained model, so with nothing replaced it is 1.0 by construction.
   bool passed() const {
     return pre_learning_index > 0.05f &&
+           neurons_replaced > 0 &&
            behavioral_continuity > 0.3f &&
            elapsed_seconds > 0.0;
   }
 
   bool excellent() const {
-    return behavioral_continuity > 0.7f &&
-           post_cs_plus_spikes > 100;
+    return passed() && behavioral_continuity > 0.7f && post_cs_plus_spikes > 100;
   }
 };
 

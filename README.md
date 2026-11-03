@@ -21,7 +21,7 @@ cmake .. -DCMAKE_BUILD_TYPE=Release
 make -j$(nproc)
 
 # Run tests
-./test_brain_sim && ./test_core && ./test_bridge && ./test_parametric && ./test_tissue && ./test_optogenetics
+ctest   # test_bridge; the mechabrain tests build in ../mechabrain (cmake -S ../mechabrain -B build-mb)
 ```
 
 ### Windows (MSVC)
@@ -30,7 +30,7 @@ make -j$(nproc)
 mkdir build && cd build
 cmake ..
 cmake --build . --config Release
-Release\test_brain_sim.exe && Release\test_core.exe && Release\test_bridge.exe && Release\test_parametric.exe && Release\test_tissue.exe && Release\test_optogenetics.exe
+ctest -C Release   # test_bridge; the mechabrain tests build in ..\mechabrain
 ```
 
 ---
@@ -293,15 +293,16 @@ Two self-contained demos validate the core scientific claims without requiring c
 # Success rate:     8/10 (80%)
 ```
 
-**Bridge self-test** (`--bridge-test`): validates the entire twinning pipeline in software. Generates a 1000-neuron circuit, pre-records "biological" activity with noise, then runs shadow tracking, online calibration, closed-loop neuron replacement, and perturbation recovery.
+**Bridge self-test** (`--bridge-test`): a software check of the bridge pipeline. It generates a 1000-neuron circuit, pre-records "biological" activity from the same model with noise, then runs shadow tracking, online calibration, closed-loop replacement and a perturbation. It passes only if calibration lowers the prediction error, at least one neuron is promoted past monitoring, and the run stays finite. Both brains share one model, so this is not a validation of twinning.
 
 ```bash
 ./fwmc --bridge-test
-# Output:
-# Calibration: error 0.1303 -> 0.1296 (1% reduction)
-# Replacement: 0.0% of neurons, 1000 promoted, 13 resyncs
-# Overall: PASS
+# Output (2026-11-03):
+# Calibration: error 0.1280 -> 0.1266 (1% reduction)
+# Replacement: 0.0% of neurons, 0 promoted, 13 resyncs
+# Overall: FAIL
 ```
+Spike correlation between the twin and the recording stays near 0, so no neuron reaches the replacer's thresholds.
 
 ---
 
@@ -831,7 +832,7 @@ GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push and PR:
 | Ubuntu | Clang 18 | Build + test + smoke |
 | Windows | MSVC 2022 | Build + test + smoke |
 
-Pipeline: build, run tests (6 suites: test_brain_sim, test_core, test_optogenetics, test_parametric, test_tissue, test_bridge), run benchmarks, generate test data, smoke test full simulation. Results cached by CMake build directory.
+Pipeline as written: build, run tests, run benchmarks, generate test data, smoke test. This repository's CMake builds only test_bridge (the mechabrain tests live in ../mechabrain), and the workflow checks out fwmc alone while the build needs ../mechabrain, so CI cannot build as written.
 
 ---
 

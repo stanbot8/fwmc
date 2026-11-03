@@ -1657,15 +1657,23 @@ TEST(bridge_self_test_result_struct) {
   BridgeSelfTestResult r;
   r.error_reduction_ratio = 0.5f;
   r.neurons_promoted = 100;
-  r.elapsed_seconds = 1.0;
+  r.recovered_from_perturbation = true;
   CHECK(r.passed());
 
-  // Fails if no neurons promoted (pipeline broken)
-  BridgeSelfTestResult r2;
-  r2.error_reduction_ratio = 0.5f;
+  // Fails if no neuron got past monitoring (pipeline broken)
+  BridgeSelfTestResult r2 = r;
   r2.neurons_promoted = 0;
-  r2.elapsed_seconds = 1.0;
   CHECK(!r2.passed());
+
+  // Fails if calibration did not lower the error
+  BridgeSelfTestResult r3 = r;
+  r3.error_reduction_ratio = 1.0f;
+  CHECK(!r3.passed());
+
+  // Fails if the run went non-finite after the perturbation
+  BridgeSelfTestResult r4 = r;
+  r4.recovered_from_perturbation = false;
+  CHECK(!r4.passed());
 }
 
 // ===== Protocol wire-format tests =====

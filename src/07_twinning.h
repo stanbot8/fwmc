@@ -311,17 +311,10 @@ struct TwinningExperiment {
     bridge.write_channel = std::make_unique<SimulatedWrite>();
     bridge.replacer.Init(total);
 
-    // Relax replacement thresholds for in-silico validation.
-    // Chaotic spiking networks have near-zero spike correlation
-    // even between identical initial conditions with different noise.
-    // The meaningful validation is behavioral (MBON response), not
-    // spike-level matching.
-    bridge.replacer.monitor_threshold = 0.0f;
-    bridge.replacer.bridge_threshold = 0.0f;
+    // The replacer's own thresholds apply: a neuron is promoted only if its prediction earns it.
+    // (This demo used to set every threshold to 0 and disable rollback, which replaced every neuron
+    // regardless of accuracy.)
     bridge.replacer.min_observation_ms = 50.0f;
-    bridge.replacer.hysteresis_margin = 0.0f;
-    bridge.replacer.rollback_threshold = -1.0f;  // disable rollback
-    bridge.replacer.max_rollbacks = 1000;  // effectively unlimited
 
     // ---- Phase A: Shadow tracking ----
     Log(LogLevel::kInfo, "  Phase A: Shadow tracking (%.0fms)", shadow_ms);
@@ -699,6 +692,7 @@ struct TwinningExperiment {
       neurons.DecaySynapticInput(dt_ms, 3.0f);
       synapses.PropagateSpikes(neurons.spiked.data(), neurons.i_syn.data(),
                                 weight_scale);
+      homeo.AddBias(neurons);
       IzhikevichStepHeterogeneousFast(neurons, dt_ms, sim_time, types);
       sfa.Update(neurons, dt_ms);
       NeuromodulatorUpdate(neurons, synapses, dt_ms);

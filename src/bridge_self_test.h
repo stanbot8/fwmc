@@ -42,17 +42,12 @@ struct BridgeSelfTestResult {
 
   double elapsed_seconds = 0.0;
 
+  // A software check of the bridge pipeline against a simulated "biological" copy, not a validation of
+  // twinning: both brains share the same model. Spike-by-spike correlation is near 0 in chaotic networks.
   bool passed() const {
-    // Success criteria for infrastructure validation:
-    // 1. Calibration reduced or maintained error (or ran at all)
-    // 2. Neurons were promoted through replacement pipeline
-    // 3. Bridge survived perturbation without crashing
-    // Note: spike-by-spike correlation is near 0 in chaotic spiking
-    // networks; this is expected. Full tracking requires closed-loop
-    // bio feedback with real electrophysiology.
-    return error_reduction_ratio <= 1.01f &&
-           neurons_promoted > 0 &&
-           elapsed_seconds > 0.0;
+    return error_reduction_ratio < 1.0f &&     // calibration lowered prediction error
+           neurons_promoted > 0 &&             // at least one neuron went past monitoring
+           recovered_from_perturbation;        // still finite after 10% of bio neurons were silenced
   }
 };
 
@@ -350,9 +345,10 @@ struct BridgeSelfTest {
     result.final_replacement_fraction = bridge.replacer.ReplacementFraction();
     result.total_resyncs = bridge.total_resyncs;
 
-    // Count promoted neurons
+    // Count neurons promoted past monitoring (every neuron starts monitored, above).
     for (size_t i = 0; i < bridge.digital.n; ++i) {
-      if (bridge.replacer.state[i] != NeuronReplacer::State::kBiological) {
+      const auto s = bridge.replacer.state[i];
+      if (s != NeuronReplacer::State::kBiological && s != NeuronReplacer::State::kMonitored) {
         result.neurons_promoted++;
       }
     }

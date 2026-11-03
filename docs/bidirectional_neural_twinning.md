@@ -264,12 +264,12 @@ Two experiments directly address Phase 5:
 Key findings:
 - The compensated circuit **never drops below 50% continuity**, even at 90% ablation (pure ablation crosses 50% at 90%)
 - Compensation benefit **increases with damage severity**: +0.12 at 10% ablation, +0.29 at 90%
-- The digital twin extends functional circuit lifetime effectively infinitely; the compensated half-life is never reached
+- In this simulation the compensating twin is the same model with the same synapses, so recovery is guaranteed by construction and says nothing about real tissue
 - Graceful scores: pure = 0.85, compensated = 1.02
 
 This demonstrates the core neural prosthesis principle: a digital twin with trained weights can sustain learned behavior as biological neurons fail. The sicker the brain, the more the prosthesis helps.
 
-**Twinning demo (07)**: Full shadow-tracking and closed-loop replacement pipeline. After training (LI=4.9), the digital twin preserves 100% of CS+ MBON response (2343 spikes). When 10% of bio neurons are killed, the twin maintains full behavioral continuity (1.000). Spike-level correlation is ~0 in chaotic spiking networks; behavioral magnitude is the meaningful continuity metric.
+**Twinning demo (07)**: shadow tracking and closed-loop replacement in software. With the replacer's own thresholds no neuron is replaced (2026-11-03: 690 monitored, 0 bridged, 0 replaced; verdict FAIL), because spike-level correlation stays near 0. Earlier versions set every threshold to 0, which "replaced" every neuron; their continuity of 1.000 was guaranteed, since the post-replacement test reruns the same trained model.
 
 ## 4. Technical Risks and Mitigations
 
@@ -322,11 +322,11 @@ This demonstrates the core neural prosthesis principle: a digital twin with trai
 
 **Blue Brain / Human Brain Project**: Large-scale simulation, but not connected to biological tissue.
 
-**Our contribution**: The first closed-loop bidirectional neural twin using a complete connectome in a behaving animal.
+**Goal**: a closed-loop bidirectional neural twin using a complete connectome in a behaving animal. No biological recording or stimulation has been run with this software.
 
 ## 6. FWMC Software Architecture
 
-The software platform implements every component needed from Phase 0 through Phase 5.
+The software has components for each phase. None has been run against real tissue, and the simulated twinning checks do not yet pass.
 
 ### Simulation engine
 - **Neuron models**: Izhikevich (2 ODE, 20+ firing patterns) and LIF, with per-neuron heterogeneous parameters and OpenMP parallelization
@@ -350,8 +350,8 @@ The software platform implements every component needed from Phase 0 through Pha
 - **Experiment runner**: Config-driven protocols with stimulus timing, recording, calibration, and data provenance
 - **Connectome validation**: Degree distribution, NT ratios, weight statistics, integrity checks
 - **Error handling**: `std::expected`-based `Result<T>` throughout; no exceptions on the hot path
-- **179 unit tests** across core, bridge, parametric, and tissue systems; benchmarks for performance regression
-- **9 experiment regression tests** covering conditioning, visual escape, navigation, whisker, prey capture, courtship, twinning, ablation, and compensated ablation (all passing)
+- Unit tests: test_bridge here plus the mechabrain suites (run them for current counts); benchmarks in tests/bench_core.cc
+- Experiment regression runs (`fwmc --test-all`) for the scenarios; several pass on weak criteria (any response, or learning in either direction), and twinning now fails
 
 ## 7. Timeline
 
@@ -373,6 +373,6 @@ If Phase 5 succeeds for the fly mushroom body, it establishes that:
 2. Identity (at circuit level) transfers continuously between substrates
 3. The "copy problem" is solvable through gradual bridging rather than instantaneous scanning
 
-Scaling from fly MB (2500 neurons) to human cortex (16 billion neurons) is an engineering problem, not a conceptual one. The same protocol applies: bridge a region, validate, expand, repeat. The timescale for humans would be decades with foreseeable technology, but the fly experiment proves the principle.
+Scaling from fly MB (2500 neurons) to human cortex (16 billion neurons) would first need the protocol to work in the fly, which has not been shown.
 
 The philosophical core: you were never your atoms. You were the pattern of causal relationships between them. If those causal relationships can span two substrates without interruption, so can you.
